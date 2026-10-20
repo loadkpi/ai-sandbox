@@ -223,6 +223,7 @@ falls back to `/usr/lib/aarch64-linux-gnu/libnss_wrapper.so`.
 | `.claude/settings.json`               | Project-level Claude restrictions        |
 | `.mcp.json`                           | Codex registered as an MCP server        |
 | `install.sh`                          | Installer for vendoring into projects    |
+| `AGENTS.md`, `CLAUDE.md`              | Rules for agents working on the template |
 
 ## Documentation
 
