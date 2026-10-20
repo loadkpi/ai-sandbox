@@ -89,11 +89,10 @@ HEALTHCHECK --interval=30s --timeout=5s --retries=2 \
 
 ### Tests for the sandbox
 
-`test/` now contains Bash tests for the net-guard hook and for the `run.sh`
-arguments. They do not need Docker. The next step is a `bats` (Bash
+`test/` now contains Bash tests for the net-guard hook, for the `run.sh`
+arguments and for what `install.sh` copies. They do not need Docker. The next step is a `bats` (Bash
 Automated Testing System) suite that also starts containers:
 
-- `test/test_install.bats` — install.sh in a tmpdir, idempotency check.
 - `test/test_run_smoke.bats` — `./.ai-sandbox/run.sh -- true` (smoke).
 - `test/test_ro_mounts.bats` — a write to an RO mount → blocked.
 - `test/test_offline.bats` — `--mode offline` blocks the network.

@@ -18,8 +18,25 @@ fi
 
 echo "Installing ai-sandbox into ${TARGET}"
 
+# Copy only what the template ships. Its own .ai-sandbox/home/ (agent state,
+# possibly logins) and local leftovers such as versions.env.bak must never
+# reach the target. In a git checkout the allow-list is `git ls-files`;
+# otherwise (tarball) fall back to excluding home/ and *.bak.
+list_template_files() {
+  if [[ "$(git -C "${SRC}" rev-parse --show-toplevel 2>/dev/null)" == "${SRC}" ]]; then
+    git -C "${SRC}" ls-files -z -- .ai-sandbox
+  else
+    echo "  ! ${SRC} is not a git checkout; copying .ai-sandbox/ without home/ and *.bak" >&2
+    (cd "${SRC}" && find .ai-sandbox -path .ai-sandbox/home -prune -o -type f ! -name '*.bak' -print0)
+  fi
+}
+
 mkdir -p "${TARGET}/.ai-sandbox"
-cp -r "${SRC}/.ai-sandbox/." "${TARGET}/.ai-sandbox/"
+while IFS= read -r -d '' f; do
+  [[ -f "${SRC}/${f}" ]] || continue   # tracked but deleted locally
+  mkdir -p "$(dirname "${TARGET}/${f}")"
+  cp "${SRC}/${f}" "${TARGET}/${f}"
+done < <(list_template_files)
 echo "  + .ai-sandbox/"
 
 for f in .claude/settings.json .mcp.json; do

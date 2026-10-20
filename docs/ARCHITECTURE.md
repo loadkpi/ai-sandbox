@@ -71,7 +71,7 @@ install.sh / manual cp / git submodule
         │
         ▼
 target-project/
-  ├── .ai-sandbox/          (full copy of the template)
+  ├── .ai-sandbox/          (tracked template files; no home/)
   ├── .claude/settings.json (if it did not exist)
   ├── .mcp.json             (if it did not exist)
   └── .gitignore            (2 lines added)

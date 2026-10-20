@@ -350,7 +350,11 @@ similar).
 template in an existing project).
 
 **Decision:**
-- `.ai-sandbox/` is always overwritten (`cp -r src/. dst/`).
+- `.ai-sandbox/` is always overwritten, but only with the files the
+  template tracks (`git ls-files .ai-sandbox`). The template's own
+  `home/` and local leftovers (`*.bak`) are never copied, and the target's
+  `home/` is left alone. A non-git template (tarball) falls back to
+  copying everything except `home/` and `*.bak`.
 - `.claude/settings.json` and `.mcp.json` are copied **only if they do not
   exist**. The output then shows `= kept existing`.
 - `.gitignore` is merged with `grep -qxF`. It does not duplicate lines.
