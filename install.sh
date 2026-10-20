@@ -39,10 +39,14 @@ while IFS= read -r -d '' f; do
 done < <(list_template_files)
 echo "  + .ai-sandbox/"
 
-for f in .claude/settings.json .mcp.json; do
+# <source>:<target>. The shipped deny list lives in template/: the template's
+# own .claude/settings.json is looser, for working on the template itself.
+for pair in template/.claude/settings.json:.claude/settings.json .mcp.json:.mcp.json; do
+  src="${pair%%:*}"
+  f="${pair#*:}"
   if [[ ! -e "${TARGET}/${f}" ]]; then
     mkdir -p "$(dirname "${TARGET}/${f}")"
-    cp "${SRC}/${f}" "${TARGET}/${f}"
+    cp "${SRC}/${src}" "${TARGET}/${f}"
     echo "  + ${f}"
   else
     echo "  = ${f} (kept existing)"

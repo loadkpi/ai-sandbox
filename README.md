@@ -55,7 +55,7 @@ lines into your `.gitignore`. The script is idempotent.
 git clone https://example.com/ai-sandbox /tmp/ai-sandbox
 cp -r /tmp/ai-sandbox/.ai-sandbox ./
 cp /tmp/ai-sandbox/.mcp.json ./
-mkdir -p .claude && cp /tmp/ai-sandbox/.claude/settings.json .claude/
+mkdir -p .claude && cp /tmp/ai-sandbox/template/.claude/settings.json .claude/
 printf '/.ai-sandbox/home/\n/.claude/settings.local.json\n' >> .gitignore
 ```
 
@@ -67,7 +67,7 @@ If you want updates via `git pull` instead of re-copying:
 git submodule add https://example.com/ai-sandbox .ai-sandbox-template
 ln -s .ai-sandbox-template/.ai-sandbox .ai-sandbox
 cp .ai-sandbox-template/.mcp.json ./
-mkdir -p .claude && cp .ai-sandbox-template/.claude/settings.json .claude/
+mkdir -p .claude && cp .ai-sandbox-template/template/.claude/settings.json .claude/
 ```
 
 ## First run
@@ -220,7 +220,8 @@ falls back to `/usr/lib/aarch64-linux-gnu/libnss_wrapper.so`.
 | `.ai-sandbox/allowed-domains.txt`     | Host allow-list for the L7 hook          |
 | `.ai-sandbox/hooks/net-guard.sh`      | Claude `PreToolUse` hook (L7 filter)     |
 | `.ai-sandbox/.dockerignore`           | Trims build context                      |
-| `.claude/settings.json`               | Project-level Claude restrictions        |
+| `template/.claude/settings.json`      | Claude deny list shipped to projects     |
+| `.claude/settings.json`               | This repo's own, looser Claude settings  |
 | `.mcp.json`                           | Codex registered as an MCP server        |
 | `install.sh`                          | Installer for vendoring into projects    |
 | `AGENTS.md`, `CLAUDE.md`              | Rules for agents working on the template |

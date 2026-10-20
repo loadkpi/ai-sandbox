@@ -1,18 +1,19 @@
 # AGENTS.md
 
 This repo is a **template**. `install.sh` vendors three things into other
-projects: `.ai-sandbox/`, `.claude/settings.json` and `.mcp.json`. Those are
-the **shipped** files: a change to them reaches every project on its next
-install. Everything else (`docs/`, `test/`, this file) stays here.
+projects: `.ai-sandbox/`, `template/.claude/settings.json` (as
+`.claude/settings.json`) and `.mcp.json`. Those are the **shipped** files: a
+change to them reaches every project on its next install. Everything else
+(`docs/`, `test/`, this file) stays here.
 
 ## Shipped files
 
 - The shipped set is the `git ls-files .ai-sandbox` allow-list (ADR-014): a
   new file under `.ai-sandbox/` ships once it is `git add`ed.
-- `.claude/settings.json` has two jobs: it is the deny list shipped to targets
-  (ADR-013) and this repo's own project settings, so its denies bind you here
-  too. The user may keep a relaxed copy in the working tree for template work;
-  commit the shipped version only, and stage files by name.
+- The shipped deny list is `template/.claude/settings.json` (ADR-013). The
+  root `.claude/settings.json` is this repo's own settings: the same list with
+  `.ai-sandbox/` edits and `docker` allowed for template work (ADR-016). A new
+  deny goes into both; `test/install.test.sh` checks they stay in step.
 - Inside the sandbox, `run.sh` mounts the shipped files read-only. Edits to
   them happen on the host.
 

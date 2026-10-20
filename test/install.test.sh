@@ -27,7 +27,7 @@ make_template() {
   while IFS= read -r -d '' f; do
     mkdir -p "$(dirname "$tpl/$f")"
     cp "$ROOT/$f" "$tpl/$f"
-  done < <(git -C "$ROOT" ls-files -z -- .ai-sandbox install.sh .claude/settings.json .mcp.json)
+  done < <(git -C "$ROOT" ls-files -z -- .ai-sandbox install.sh template .claude/settings.json .mcp.json)
   git -C "$tpl" init -q
   git -C "$tpl" add -A
   mkdir -p "$tpl/.ai-sandbox/home/.codex" "$tpl/.ai-sandbox/home/.claude"
@@ -60,6 +60,21 @@ bash "$TPL/install.sh" "$T1" >/dev/null 2>&1 || bad "install into fresh project 
 check_clean "git" "$T1"
 [[ -e "$T1/.ai-sandbox/home" ]] \
   && bad "git: no home/ in fresh project" || ok "git: no home/ in fresh project"
+cmp -s "$TPL/template/.claude/settings.json" "$T1/.claude/settings.json" \
+  && ok "git: settings.json shipped from template/" || bad "git: settings.json shipped from template/"
+grep -qF 'Edit(./.ai-sandbox/**)' "$T1/.claude/settings.json" \
+  && ok "git: shipped settings deny editing .ai-sandbox/" || bad "git: shipped settings deny editing .ai-sandbox/"
+
+# --- the repo's own settings relax only the template-work rules ------------
+# Every shipped deny stays in .claude/settings.json except this explicit list.
+relaxed='Edit(./.ai-sandbox/**)
+Write(./.ai-sandbox/**)
+Bash(docker *)'
+missing="$(comm -23 <(jq -r '.permissions.deny[]' "$ROOT/template/.claude/settings.json" | sort) \
+                    <(jq -r '.permissions.deny[]' "$ROOT/.claude/settings.json" | sort) \
+           | grep -vxF "$relaxed")"
+[[ -z "$missing" ]] && ok "repo settings keep every other shipped deny" \
+  || bad "repo settings keep every other shipped deny (missing: ${missing//$'\n'/, })"
 
 # --- re-install keeps the target's own home/, adds nothing to it ------------
 mkdir -p "$T1/.ai-sandbox/home/.codex"

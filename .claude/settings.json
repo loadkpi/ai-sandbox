@@ -12,17 +12,16 @@
       "Read(~/.aws/**)",
       "Read(~/.gnupg/**)",
 
-      "Edit(./.ai-sandbox/**)",
+      "Edit(./.ai-sandbox/home/**)",
       "Edit(./.claude/settings.json)",
       "Edit(./.claude/settings.local.json)",
       "Edit(./.mcp.json)",
-      "Write(./.ai-sandbox/**)",
+      "Write(./.ai-sandbox/home/**)",
       "Write(./.claude/settings.json)",
       "Write(./.claude/settings.local.json)",
       "Write(./.mcp.json)",
 
       "Bash(sudo *)",
-      "Bash(docker *)",
       "Bash(nsenter *)",
       "Bash(mount *)",
 

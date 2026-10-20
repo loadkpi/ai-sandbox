@@ -422,6 +422,40 @@ escalations.
 
 ---
 
+## ADR-016: The shipped deny list lives in `template/`
+
+**Status:** accepted (iteration 2026-10-20)
+
+**Context:** `.claude/settings.json` had two jobs. It was the deny list
+that `install.sh` ships to projects (ADR-013), and it was the settings of
+this repository itself. Its rules `Edit/Write(./.ai-sandbox/**)` and
+`Bash(docker *)` then blocked the normal work on the template: a Dockerfile
+change and an image rebuild. On 2026-10-13 they were removed with
+`/permissions` in the working tree, and that weaker list was one commit
+away from shipping to every project.
+
+**Decision:**
+- The shipped list is `template/.claude/settings.json`. `install.sh` and
+  the manual install methods copy it to the target's `.claude/settings.json`.
+- The root `.claude/settings.json` is for this repository only. It is the
+  shipped list without `Edit/Write(./.ai-sandbox/**)` and `Bash(docker *)`,
+  plus `Edit/Write(./.ai-sandbox/home/**)` for the live sandbox state.
+- `test/install.test.sh` checks that the root list keeps every other
+  shipped deny.
+
+**Reasons:**
+- A local relaxation for template work cannot reach the targets.
+- `settings.local.json` cannot relax the project file: a deny in any
+  settings file wins over an allow.
+
+**Rejected:**
+- One file, relaxed by hand when needed. This is how the weaker list got
+  close to a commit.
+
+**Related:** ADR-013, ADR-014.
+
+---
+
 ## Template for new decisions
 
 ```markdown
